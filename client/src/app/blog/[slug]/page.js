@@ -3,7 +3,7 @@ import PostDetail from "@/components/PostDetail";
 
 async function getPost(slug) {
   try {
-    const res = await fetch(`http://localhost:5000/api/posts/${slug}`, { cache: "no-store" });
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/posts/${slug}`, { cache: "no-store" });
     if (!res.ok) return null;
     return res.json();
   } catch {

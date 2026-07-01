@@ -3,7 +3,7 @@ import PostsGrid from "@/components/PostsGrid";
 
 async function getPosts() {
   try {
-    const res = await fetch("http://localhost:5000/api/posts", { cache: "no-store" });
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/posts`, { cache: "no-store" });
     if (!res.ok) return [];
     return res.json();
   } catch {
